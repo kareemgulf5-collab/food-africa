@@ -97,13 +97,13 @@ html[lang=en] .trow .usd{text-align:start}
 .big-offer h3{font-size:clamp(22px,3vw,28px)}
 .big-offer p{margin:0;color:#CFCDEB}
 @media(max-width:600px){.big-offer{grid-template-columns:1fr;gap:10px}}
-.bgroup{margin-top:16px}.bgroup>p{margin:0 0 10px;font-weight:500;color:var(--mut);font-size:14px}
-.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.brand{margin:0;background:#fff;border-radius:18px;height:116px;display:grid;place-items:center;padding:14px;box-shadow:var(--sh);transition:transform .2s}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:720px;margin-inline:auto}
+.brand{margin:0;background:#fff;border-radius:18px;height:150px;display:flex;align-items:center;justify-content:center;padding:20px;box-shadow:var(--sh);transition:transform .2s}
 .brand:hover{transform:translateY(-3px)}
-.brand.dark{background:var(--navy)}
-.brand img{max-width:100%;max-height:84px;object-fit:contain}
-@media(max-width:600px){.brands{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.brand{height:86px;padding:8px;border-radius:14px}.brand img{max-height:62px}}
+.brand img{max-width:82%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#offers .sub{text-align:center}
+#offers .cta{display:flex;width:max-content;margin-inline:auto}
+@media(max-width:600px){.brands{gap:8px}.brand{height:92px;padding:10px;border-radius:14px}}
 
 /* forms */
 form{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:clamp(18px,4vw,32px);display:grid;gap:16px}
@@ -243,10 +243,7 @@ footer a{color:#fff}footer img{height:30px}
     <div class="card"><h3><i class="dot"></i><span data-ar>أسعار المعرض</span><span data-en>Show pricing</span></h3><p data-ar>عرض سعر خاص على الطلبات اللي تتأكد في أيام المعرض.</p><p data-en>Special quotes on orders confirmed during the show.</p></div>
   </div>
   <h3 class="sub" data-ar>براندات إيجي جالف</h3><h3 class="sub" data-en>EgyGulf brands</h3>
-  <div class="bgroup"><p><span data-ar>السناكس</span><span data-en>Snacks</span></p><div class="brands"><figure class="brand"><img src="crazy-crisps.webp" alt="Crazy Crisps" loading="lazy"></figure><figure class="brand"><img src="chill-out.webp" alt="Chill Out" loading="lazy"></figure><figure class="brand"><img src="special.webp" alt="eg Special" loading="lazy"></figure></div></div>
-  <div class="bgroup"><p><span data-ar>الحلويات والمصاصات واللبان</span><span data-en>Confectionery, lollipops & gum</span></p><div class="brands"><figure class="brand"><img src="light-pop.webp" alt="Light Pop" loading="lazy"></figure><figure class="brand"><img src="tutti-lolly.webp" alt="Tutti Lolly" loading="lazy"></figure><figure class="brand dark"><img src="mojo.webp" alt="Mojo" loading="lazy"></figure><figure class="brand"><img src="honey.webp" alt="Honey" loading="lazy"></figure></div></div>
-  <div class="bgroup"><p><span data-ar>المكرونة والصوصات</span><span data-en>Pasta & sauces</span></p><div class="brands"><figure class="brand"><img src="bronto.webp" alt="Bronto" loading="lazy"></figure><figure class="brand"><img src="hevory.webp" alt="Hevory" loading="lazy"></figure></div></div>
-
+  <div class="brands"><figure class="brand"><img src="crazy-crisps.webp" alt="Crazy Crisps" class="crazy-crisps" loading="lazy"></figure><figure class="brand"><img src="chill-out.webp" alt="Chill Out" class="chill-out" loading="lazy"></figure><figure class="brand"><img src="special.webp" alt="eg Special" class="special" loading="lazy"></figure><figure class="brand"><img src="light-pop.webp" alt="Light Pop" class="light-pop" loading="lazy"></figure><figure class="brand"><img src="tutti-lolly.webp" alt="Tutti Lolly" class="tutti-lolly" loading="lazy"></figure><figure class="brand"><img src="mojo.webp" alt="Mojo" class="mojo" loading="lazy"></figure><figure class="brand"><img src="honey.webp" alt="Honey" class="honey" loading="lazy"></figure><figure class="brand"><img src="bronto.webp" alt="Bronto" class="bronto" loading="lazy"></figure><figure class="brand"><img src="hevory.webp" alt="Hevory" class="hevory" loading="lazy"></figure></div>
   <button class="cta" data-go="register" data-interest="offers"><span data-ar>احجز العرض</span><span data-en>Claim the offer</span></button>
 </section>
 
