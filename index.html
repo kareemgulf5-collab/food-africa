@@ -56,7 +56,8 @@ html:not([lang=en]) [data-en],html[lang=en] [data-ar]{display:none!important}
 .panel h2{font-size:clamp(26px,3.6vw,36px);color:var(--navy)}
 .lead{color:var(--mut);max-width:42em;margin:0 0 26px;font-size:17px}
 .sub{font-size:19px;color:var(--navy);margin:34px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+@media(min-width:760px){#agency .grid{grid-template-columns:repeat(6,minmax(0,1fr))}#agency .grid .card{grid-column:span 2}#agency .grid .card:nth-child(n+4){grid-column:span 3}}
 .card{background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--sh)}
 .card h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .card p{margin:0;color:var(--mut);font-size:15px}
@@ -183,7 +184,7 @@ footer a{color:#fff}footer img{height:30px}
     <div class="card"><h3><i class="dot"></i><span data-ar>وكالة حصرية في سوقك</span><span data-en>Exclusive agency in your market</span></h3><p data-ar>وكيل واحد بس لكل دولة.</p><p data-en>One partner per country.</p></div>
     <div class="card"><h3><i class="dot"></i><span data-ar>هوامش ربح تنافسية ومتزايدة</span><span data-en>Competitive, growing margins</span></h3><p data-ar>كل ما مشترياتك تزيد، خصمك يزيد.</p><p data-en>The more you buy, the bigger your discount.</p></div>
     <div class="card"><h3><i class="dot"></i><span data-ar>دعم تسويقي</span><span data-en>Marketing support</span></h3><p data-ar>مواد دعائية، نقاط بيع، حملات ترويجية.</p><p data-en>Ad materials, point-of-sale, promo campaigns.</p></div>
-    <div class="card"><h3><i class="dot"></i><span data-ar>مجموعة واسعة ومبتكرة من المنتجات</span><span data-en>A wide, innovative range</span></h3><div class="mini"><img src="crazy-crisps.webp" alt="Crazy Crisps"><img src="chill-out.webp" alt="Chill Out"><img src="special.webp" alt="eg Special"></div></div>
+    <div class="card"><h3><i class="dot"></i><span data-ar>مجموعة واسعة ومبتكرة من المنتجات</span><span data-en>A wide, innovative range</span></h3><p data-ar>سناكس، حلويات، مصاصات، لبان، مكرونة وصوصات.</p><p data-en>Snacks, confectionery, lollipops, gum, pasta and sauces.</p></div>
     <div class="card"><h3><i class="dot"></i><span data-ar>جودة ثابتة وإمداد موثوق</span><span data-en>Consistent quality, reliable supply</span></h3><p>Halal · FDA · ISO 22000 · ISO 9001 · ISO 45001 · HACCP</p></div>
   </div>
 
@@ -281,7 +282,7 @@ const SRC = params.get("src") || "direct";          // agency | offers | registe
 const store = {get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 const TIERS=[[100000,3,2],[250000,5,5],[450000,7,7],[600000,10,8],[750000,10,10]];
-$("#tiers").innerHTML=TIERS.map((t,i)=>{const top=i===TIERS.length-1;return `<div class="trow${top?" top":""}"><div class="usd">${top?"👑 ":""}${t[0].toLocaleString("en-US")}</div><span class="pct">${t[1]}%</span><span class="pct">${t[2]}%</span></div>`}).join("");
+$("#tiers").innerHTML=TIERS.map((t,i)=>{const top=i===TIERS.length-1;return `<div class="trow${top?" top":""}"><div class="usd">${t[0].toLocaleString("en-US")}</div><span class="pct">${t[1]}%</span><span class="pct">${t[2]}%</span></div>`}).join("");
 /* اللغة */
 const setLang = l => {document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";$("#lang").textContent=l==="ar"?"English":"العربية";store.set("eg_lang",l);welcome()};
 $("#lang").addEventListener("click",()=>setLang(document.documentElement.lang==="ar"?"en":"ar"));
