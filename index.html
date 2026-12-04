@@ -10,102 +10,163 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: B2B export, confident and warm. IDEA: a booth pass you get at the stand.
-   PICTURE: navy band with the booth "ticket" (hall, stand, dates). COLOUR: brand navy + leaf yellow on white.
-   TYPE: Readex Pro (Arabic + Latin, rounded like the logo). LAYOUT: header, 3 tabs = 3 QR doors, one calm column. */
-:root{--navy:#2E2A74;--navy2:#221F5A;--yel:#F5B629;--ink:#1d1b3a;--mut:#5d5b7a;--bg:#fff;--soft:#F4F3FA;--line:#E3E1F0}
+/* Brand: EgyGulf navy + leaf yellow. Idea: an exhibition pass — bold navy hero with the real packshots, a floating tab switcher, white cards. */
+:root{--navy:#2E2A74;--navy2:#1C1950;--yel:#F5B629;--ink:#1d1b3a;--mut:#64627f;--bg:#F5F4FA;--line:#E6E4F2;--card:#fff;--sh:0 10px 30px rgba(46,42,116,.08)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.15;margin:0 0 .4em;text-wrap:balance}
-a{color:inherit}
-.wrap{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+a{color:inherit}button{font-family:inherit}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(5vw,16px)}
 html:not([lang=en]) [data-en],html[lang=en] [data-ar]{display:none!important}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header + hero */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{height:38px;width:auto}
+.lang{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:99px;padding:8px 18px;font-size:14px;cursor:pointer;min-height:40px}
+.hero{background:linear-gradient(160deg,#2E2A74,#1C1950);color:#fff;padding:clamp(28px,5vw,52px) 0 72px;position:relative;overflow:hidden;text-align:center}
+.hero::after{content:"";position:absolute;width:300px;height:300px;border-radius:0 100% 0 100%;background:var(--yel);opacity:.1;inset-inline-end:-110px;top:-120px}
+.htxt{position:relative;z-index:1}
+.kicker{display:inline-block;background:rgba(245,182,41,.15);color:var(--yel);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,4.6vw,46px);font-weight:700}
+.hero p{color:#CFCDEB;margin:0 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pills span{background:#fff;color:var(--navy);border-radius:14px;padding:8px 18px;display:grid;line-height:1.2}
+.pills small{font-size:12px;color:var(--mut)}.pills b{font-size:20px}
+@media(max-width:600px){.top .wrap{height:60px}.logo{height:32px}.hero{padding:22px 0 60px}.hero h1{font-size:25px}.hero p{font-size:14px;margin-bottom:16px}.pills span{padding:6px 12px}.pills b{font-size:17px}}
+
+/* tabs */
+.tabbar{position:sticky;top:0;z-index:5;margin-top:-34px;padding-block:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#fff;border-radius:20px;padding:6px;box-shadow:0 14px 40px rgba(28,25,80,.18);max-width:640px;margin:auto}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;border-radius:15px;min-height:52px;padding:6px 8px;font-size:15px;font-weight:500;color:var(--mut);cursor:pointer;transition:background .25s,color .25s}
+.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+.tab:hover{color:var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+.tab.on svg{stroke:var(--yel)}
+@media(max-width:520px){.tab{flex-direction:column;gap:2px;font-size:12.5px;min-height:58px}}
+.welcome{display:none;margin-top:16px;background:#FFF6DD;border:1px solid #F5D98A;border-radius:14px;padding:12px 16px}
+
+/* panels */
+.panel{display:none;padding:clamp(24px,4vw,44px) 0 48px;min-height:60vh}
+.panel.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h2{font-size:clamp(26px,3.6vw,36px);color:var(--navy)}
+.lead{color:var(--mut);max-width:42em;margin:0 0 26px;font-size:17px}
+.sub{font-size:19px;color:var(--navy);margin:34px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--sh)}
+.card h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:0 100% 0 100%;background:var(--yel);flex:none}
+.mini{display:flex;gap:12px;align-items:center;margin-top:8px}.mini img{height:44px;width:auto}
+
+/* tiers */
+.tierwrap{background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.trow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.trow.h{background:var(--navy);color:#fff;border:0;font-size:14px}
+.trow.h small{display:block;font-size:12px;opacity:.7}
+.trow .usd{font-size:clamp(18px,3.4vw,24px);font-weight:700;color:var(--navy);direction:ltr;text-align:end}
+html[lang=en] .trow .usd{text-align:start}
+.pct{justify-self:center;display:inline-grid;place-items:center;min-width:64px;padding:6px 12px;border-radius:99px;background:#EFEEF8;color:var(--navy);font-weight:700;font-size:18px}
+.trow.top{background:linear-gradient(90deg,#FFF3CF,#FFE7A3)}
+.trow.top .pct{background:var(--yel);color:var(--navy2)}
+.trow.h>div:not(:first-child){text-align:center}
+@media(max-width:520px){.trow{padding:12px 12px}.pct{min-width:52px;font-size:16px;padding:5px 8px}.trow.h{font-size:12px}}
+.notes{margin:0;padding:18px 20px 18px 20px;padding-inline-start:38px;background:var(--card);border-radius:18px;box-shadow:var(--sh);color:var(--mut);display:grid;gap:6px}
+.terms{margin:18px 0 0;background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.terms div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:14px 20px;border-top:1px solid var(--line)}
+.terms div:first-child{border-top:0}
+.terms dt{font-weight:700;color:var(--navy)}.terms dd{margin:0;color:var(--mut)}
+@media(max-width:600px){.terms div{grid-template-columns:1fr;gap:2px}}
+.slogan{margin:34px 0 0;font-size:clamp(20px,3vw,26px);font-weight:700;color:var(--navy);text-align:center}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;background:var(--yel);color:var(--navy2);border:0;border-radius:14px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;min-height:52px;box-shadow:0 8px 20px rgba(245,182,41,.35);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.cta[disabled]{opacity:.6;cursor:wait}
+
+/* offers */
+.big-offer{position:relative;overflow:hidden;background:linear-gradient(135deg,#2E2A74,#1C1950);color:#fff;border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:16px;box-shadow:0 20px 40px rgba(28,25,80,.25)}
+.big-offer::after{content:"";position:absolute;width:260px;height:260px;border-radius:0 100% 0 100%;background:var(--yel);opacity:.18;inset-inline-end:-80px;top:-90px}
+.price{font-size:clamp(64px,12vw,110px);font-weight:700;color:var(--yel);line-height:.9}
+.big-offer h3{font-size:clamp(22px,3vw,28px)}
+.big-offer p{margin:0;color:#CFCDEB}
+@media(max-width:600px){.big-offer{grid-template-columns:1fr;gap:10px}}
+.bgroup{margin-top:16px}.bgroup>p{margin:0 0 10px;font-weight:500;color:var(--mut);font-size:14px}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.brand{margin:0;background:#fff;border-radius:18px;height:116px;display:grid;place-items:center;padding:14px;box-shadow:var(--sh);transition:transform .2s}
+.brand:hover{transform:translateY(-3px)}
+.brand.dark{background:var(--navy)}
+.brand img{max-width:100%;max-height:84px;object-fit:contain}
+@media(max-width:600px){.brands{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.brand{height:86px;padding:8px;border-radius:14px}.brand img{max-height:62px}}
+
+/* forms */
+form{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:clamp(18px,4vw,32px);display:grid;gap:16px}
+#form{max-width:520px}
+.steps{max-width:760px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px "Readex Pro",sans-serif;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#FBFBFE;color:var(--ink);min-height:50px;width:100%;transition:border-color .2s,background .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);background:#fff;outline:none}
+.req{color:#d64545}
+.msg{display:none;border-radius:12px;padding:14px 16px}
+.msg.ok{display:block;background:#E8F6EE;color:#14532d}.msg.err{display:block;background:#FDECEC;color:#7f1d1d}
+#form .cta,#apNext{margin-top:4px}
+#form .cta{width:100%}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;background:#EFEEF8;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .35s}
+.step{display:grid;gap:18px}
+.step h3{font-size:21px;color:var(--navy);margin:0}
+.q{display:grid;gap:8px}.q>.lbl{font-weight:500;font-size:15px}
+.yn,.chk{display:flex;flex-wrap:wrap;gap:8px}
+.yn label,.chk label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:44px;font-weight:400;background:#FBFBFE}
+.yn input,.chk input{width:18px;height:18px;min-height:0;accent-color:var(--navy)}
+.yn label:has(input:checked),.chk label:has(input:checked){border-color:var(--navy);background:#EFEEF8;color:var(--navy);font-weight:500}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav .cta{margin:0}
+.decl{background:#F5F4FA;border-radius:14px;padding:16px;font-size:15px}
+.file{display:grid;gap:6px;border:1.5px dashed #CFCBEA;border-radius:14px;padding:14px;background:#FBFBFE}
+.file input{border:0;padding:0;min-height:0;background:none}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.bad{border-color:#d64545!important}
+.sig{width:100%;height:170px;border:1.5px solid var(--line);border-radius:14px;background:#fff;touch-action:none;cursor:crosshair}
+.clr{justify-self:start;background:none;border:0;color:var(--navy);font:500 14px "Readex Pro";text-decoration:underline;cursor:pointer;min-height:36px}
+
+footer{background:var(--navy2);color:#C9C7E6;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:#fff}footer img{height:30px}
 </style>
 </head>
 <body>
 
-<style>
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
-header img{height:40px;width:auto}
-.lang{border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:500 14px "Readex Pro";border-radius:99px;padding:8px 16px;cursor:pointer;min-height:40px}
-</style>
-<header><div class="wrap">
-  <img src="logo.png" alt="EgyGulf Foods">
+<header class="top"><div class="wrap">
+  <img class="logo" src="logo.png" alt="EgyGulf Foods">
   <button class="lang" id="lang">English</button>
 </div></header>
-
-<style>
-.tabbar{position:sticky;top:68px;z-index:4;background:var(--navy);box-shadow:0 6px 16px rgba(46,42,116,.18)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-block:8px}
-.tab{background:transparent;border:0;border-radius:10px;padding:10px 8px;font:500 15px/1.3 "Readex Pro",sans-serif;color:#D9D7F0;cursor:pointer;min-height:48px;transition:background .2s,color .2s}
-.tab:hover{background:rgba(255,255,255,.08);color:#fff}
-.tab.on{background:var(--yel);color:var(--navy2);font-weight:700}
-.tab:focus-visible,.lang:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.strip{background:var(--soft);border-bottom:1px solid var(--line)}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:12px;font-size:14px;color:var(--mut)}
-.strip b{color:var(--navy)}
-@media(max-width:600px){.tab{font-size:13px;padding:8px 4px}}
-.welcome{display:none;margin-top:20px;background:#FFF6DD;border:1px solid #F5D98A;border-radius:12px;padding:12px 16px}
-</style>
-<nav class="tabbar" aria-label="sections"><div class="wrap tabs" role="tablist">
-  <button class="tab" role="tab" data-go="agency"><span data-ar>عروض الوكالة وشروطها</span><span data-en>Agency offers & terms</span></button>
-  <button class="tab" role="tab" data-go="offers"><span data-ar>عروض المعرض</span><span data-en>Exhibition offers</span></button>
-  <button class="tab" role="tab" data-go="register"><span data-ar>التسجيل والتواصل</span><span data-en>Register & contact</span></button>
-</div></nav>
-<div class="strip"><div class="wrap">
-  <span><b>Food Africa 2026</b> · <span data-ar>مركز مصر للمعارض الدولية</span><span data-en>Egypt International Exhibition Center</span></span>
-  <span><span data-ar>القاعة</span><span data-en>Hall</span> <b>2</b> · <span data-ar>البوث</span><span data-en>Stand</span> <b dir="ltr">E61 · D62</b></span>
-  <span><b dir="ltr">7–10 Dec</b></span>
-</div></div>
+<section class="hero">
+  <div class="wrap htxt">
+    <span class="kicker">Food Africa 2026 · <span data-ar>القاهرة</span><span data-en>Cairo</span></span>
+    <h1 data-ar>زورنا في البوث، وخد عروض المعرض</h1>
+    <h1 data-en>Visit our stand and get the show offers</h1>
+    <p data-ar>مصنع مصري منذ 2004 · 9 خطوط إنتاج · تصدير لأكتر من 35 دولة</p>
+    <p data-en>Egyptian manufacturer since 2004 · 9 production lines · exporting to 35+ countries</p>
+    <div class="pills">
+      <span><small data-ar>القاعة</small><small data-en>Hall</small><b>2</b></span>
+      <span><small data-ar>البوث</small><small data-en>Stand</small><b dir="ltr">E61 · D62</b></span>
+      <span><small data-ar>الأيام</small><small data-en>Dates</small><b dir="ltr">7–10 Dec</b></span>
+    </div>
+  </div>
+</section>
+<nav class="tabbar" aria-label="sections"><div class="wrap"><div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-go="agency"><svg viewBox="0 0 24 24"><path d="M3 12l4-4 5 3 5-3 4 4-9 7z"/></svg><span data-ar>الوكالة</span><span data-en>Agency</span></button>
+  <button class="tab" role="tab" data-go="offers"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-ar>عروض المعرض</span><span data-en>Show offers</span></button>
+  <button class="tab" role="tab" data-go="register"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-ar>سجّل معانا</span><span data-en>Register</span></button>
+</div></div></nav>
 <div class="wrap"><div class="welcome" id="welcome"></div></div>
-
-<style>
-.panel{display:none;padding:clamp(24px,4vw,40px) 0;min-height:60vh}
-.panel.on{display:block;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.panel h2{font-size:clamp(24px,3.4vw,32px);color:var(--navy)}
-.lead{color:var(--mut);max-width:40em;margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--soft);border-radius:14px;padding:18px 20px}
-.card h3{font-size:17px;margin-bottom:4px}
-.card p{margin:0;color:var(--mut);font-size:15px}
-.dot{display:inline-block;width:12px;height:12px;border-radius:0 100% 0 100%;background:var(--yel);margin-inline-end:8px}
-.cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--yel);color:var(--navy2);border:0;border-radius:12px;padding:14px 22px;font:700 16px "Readex Pro";cursor:pointer;text-decoration:none;min-height:48px}
-.terms{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.terms div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
-.terms div:first-child{border-top:0}
-.terms dt{font-weight:500;color:var(--navy)}.terms dd{margin:0;color:var(--mut)}
-@media(max-width:600px){.terms div{grid-template-columns:1fr;gap:2px}}
-.tiers{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:4px}
-.tiers>div{background:var(--soft);padding:12px 14px;text-align:center;font-weight:700;font-size:clamp(17px,3.4vw,24px);color:var(--navy)}
-.tiers .th{background:var(--navy);color:#fff;font-size:14px;font-weight:500;display:flex;flex-direction:column;justify-content:center}
-.tiers .th small{font-size:12px;opacity:.75}
-.tiers:first-of-type .th:first-child{border-start-start-radius:12px}.tiers:first-of-type .th:last-child{border-start-end-radius:12px}
-.tiers>div.top{background:var(--yel);color:var(--navy2)}
-.tiers .usd{direction:ltr}
-.mini{display:flex;gap:12px;align-items:center;margin-top:6px}.mini img{height:44px;width:auto}
-.sub{font-size:18px;color:var(--navy);margin-top:28px}
-.notes{margin:0;padding-inline-start:22px;color:var(--mut);display:grid;gap:4px}
-.slogan{margin:28px 0 0;font-size:clamp(19px,3vw,24px);font-weight:700;color:var(--navy);text-wrap:balance}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.cta.ghost{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
-@media(max-width:600px){.tiers .th{font-size:12px;padding:10px 6px}.tiers>div{padding:10px 6px}}
-.bgroup{margin-top:14px}.bgroup>p{margin:0 0 8px;font-weight:500;color:var(--mut);font-size:14px}
-.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.brand{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;height:110px;display:grid;place-items:center;padding:14px}
-.brand.dark{background:var(--navy)}
-.brand img{max-width:100%;max-height:82px;object-fit:contain}
-@media(max-width:600px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{height:88px;padding:8px}.brand img{max-height:64px}}
-.big-offer{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(20px,4vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:16px}
-.big-offer .price{font-size:clamp(48px,9vw,84px);font-weight:700;color:var(--yel);line-height:1}
-.big-offer p{margin:0;color:#D9D7F0}
-@media(max-width:600px){.big-offer{grid-template-columns:1fr}}
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.cats span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
-</style>
 
 <main class="wrap">
 <section class="panel" id="agency">
@@ -113,12 +174,10 @@ header img{height:40px;width:auto}
   <p class="lead" data-ar>كن موزعنا المعتمد في دولتك، وكبّر شغلك معانا من خلال شراكة قوية ومربحة.</p>
   <p class="lead" data-en>Become our authorised distributor in your country and grow your business through a strong, profitable partnership.</p>
 
-  <div class="tiers">
-    <div class="th"><span data-ar>إجمالي مشترياتك السنوية (دولار)</span><span data-en>Your annual purchases (USD)</span></div>
-    <div class="th"><span data-ar>الخصم الشهري</span><span data-en>Monthly discount</span></div>
-    <div class="th"><span data-ar>الخصم السنوي</span><span data-en>Annual discount</span><small data-ar>على إجمالي مشتريات السنة</small><small data-en>on total yearly purchases</small></div>
+  <div class="tierwrap">
+    <div class="trow h"><div><span data-ar>مشترياتك السنوية ($)</span><span data-en>Annual purchases (USD)</span></div><div><span data-ar>الخصم الشهري</span><span data-en>Monthly</span></div><div><span data-ar>الخصم السنوي</span><span data-en>Annual</span><small data-ar>على إجمالي السنة</small><small data-en>on yearly total</small></div></div>
+    <div id="tiers"></div>
   </div>
-  <div class="tiers" id="tiers"></div>
 
   <div class="grid" style="margin-top:18px">
     <div class="card"><h3><i class="dot"></i><span data-ar>وكالة حصرية في سوقك</span><span data-en>Exclusive agency in your market</span></h3><p data-ar>وكيل واحد بس لكل دولة.</p><p data-en>One partner per country.</p></div>
@@ -155,29 +214,6 @@ header img{height:40px;width:auto}
   </div>
 </section>
 
-<style>
-.steps{max-width:720px}
-.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:var(--mut)}
-.bar{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
-.step h3{font-size:20px;color:var(--navy);margin-bottom:14px}
-.step{display:grid;gap:16px}
-.q{display:grid;gap:8px}
-.q>.lbl{font-weight:500;font-size:15px}
-.yn{display:flex;gap:8px}
-.yn label,.chk label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:44px;font-weight:400}
-.yn input,.chk input{width:18px;height:18px;min-height:0;accent-color:var(--navy)}
-.yn label:has(input:checked),.chk label:has(input:checked){border-color:var(--navy);background:var(--soft)}
-.chk{display:flex;flex-wrap:wrap;gap:8px}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.nav .cta{margin:0}
-.decl{background:var(--soft);border-radius:12px;padding:16px;color:var(--ink);font-size:15px}
-.file{display:grid;gap:6px;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
-.file input{border:0;padding:0;min-height:0}
-.hint{font-size:13px;color:var(--mut);margin:0}
-.bad{border-color:#c0392b!important}
-.sig{width:100%;height:170px;border:1.5px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
-.clr{justify-self:start;background:none;border:0;color:var(--navy);font:500 14px "Readex Pro";text-decoration:underline;cursor:pointer;min-height:36px}
-</style>
 <section class="panel" id="apply">
   <h2 data-ar>نموذج طلب وكالة أو توزيع</h2><h2 data-en>Distributor / agent application form</h2>
   <p class="lead" data-ar>شكرًا لاهتمامك إنك تبقى موزع أو وكيل معتمد لإيجي جالف. البيانات بتتحفظ أول بأول على جهازك، فتقدر تكمّل في أي وقت.</p>
@@ -214,24 +250,6 @@ header img{height:40px;width:auto}
   <button class="cta" data-go="register" data-interest="offers"><span data-ar>احجز العرض</span><span data-en>Claim the offer</span></button>
 </section>
 
-<style>
-form{max-width:480px;display:grid;gap:14px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:600px){.two{grid-template-columns:1fr}}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,select,textarea{font:16px "Readex Pro";padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--navy)}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
-legend{font-weight:500;font-size:15px;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:flex;align-items:center;gap:8px;font-weight:400;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:44px}
-.chips input{width:18px;height:18px;min-height:0;accent-color:var(--navy)}
-.chips label:has(input:checked){border-color:var(--navy);background:var(--soft)}
-.req{color:#c0392b}
-.msg{display:none;border-radius:12px;padding:16px}
-.msg.ok{display:block;background:#E8F6EE;color:#14532d}.msg.err{display:block;background:#FDECEC;color:#7f1d1d}
-#submit[disabled]{opacity:.6;cursor:wait}
-</style>
 <section class="panel" id="register">
   <h2 data-ar>سجّل بياناتك</h2><h2 data-en>Register your details</h2>
   <p class="lead" data-ar>هيتواصل معاك مسؤول التصدير على واتساب، وهتوصلك عروض المعرض أول بأول.</p>
@@ -247,11 +265,6 @@ legend{font-weight:500;font-size:15px;margin-bottom:6px}
 </section>
 </main>
 
-<style>
-footer{background:var(--navy2);color:#C9C7E6;padding:28px 0;margin-top:20px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{color:#fff}
-</style>
 <footer><div class="wrap">
   <span>© EgyGulf Foods · Tanta, Egypt</span>
   <span>WhatsApp: <a href="https://wa.me/201554050642" dir="ltr">+20 155 405 0642</a> · <a href="mailto:export@egygulf-foods.com">export@egygulf-foods.com</a> · <a href="https://egygulf-foods.com">egygulf-foods.com</a></span>
@@ -268,7 +281,7 @@ const SRC = params.get("src") || "direct";          // agency | offers | registe
 const store = {get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 const TIERS=[[100000,3,2],[250000,5,5],[450000,7,7],[600000,10,8],[750000,10,10]];
-$("#tiers").innerHTML=TIERS.map((t,i)=>{const top=i===TIERS.length-1?" top":"";return `<div class="usd${top}">${top?"👑 ":""}${t[0].toLocaleString("en-US")}</div><div class="${top}">${t[1]}%</div><div class="${top}">${t[2]}%</div>`}).join("");
+$("#tiers").innerHTML=TIERS.map((t,i)=>{const top=i===TIERS.length-1;return `<div class="trow${top?" top":""}"><div class="usd">${top?"👑 ":""}${t[0].toLocaleString("en-US")}</div><span class="pct">${t[1]}%</span><span class="pct">${t[2]}%</span></div>`}).join("");
 /* اللغة */
 const setLang = l => {document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";$("#lang").textContent=l==="ar"?"English":"العربية";store.set("eg_lang",l);welcome()};
 $("#lang").addEventListener("click",()=>setLang(document.documentElement.lang==="ar"?"en":"ar"));
