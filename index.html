@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgyGulf Foods – Food Africa 2026</title>
+<meta name="theme-color" content="#2E2A74">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: B2B export, confident and warm. IDEA: a booth pass you get at the stand.
+   PICTURE: navy band with the booth "ticket" (hall, stand, dates). COLOUR: brand navy + leaf yellow on white.
+   TYPE: Readex Pro (Arabic + Latin, rounded like the logo). LAYOUT: header, 3 tabs = 3 QR doors, one calm column. */
+:root{--navy:#2E2A74;--navy2:#221F5A;--yel:#F5B629;--ink:#1d1b3a;--mut:#5d5b7a;--bg:#fff;--soft:#F4F3FA;--line:#E3E1F0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+html:not([lang=en]) [data-en],html[lang=en] [data-ar]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+header img{height:40px;width:auto}
+.lang{border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:500 14px "Readex Pro";border-radius:99px;padding:8px 16px;cursor:pointer;min-height:40px}
+</style>
+<header><div class="wrap">
+  <img src="logo.png" alt="EgyGulf Foods">
+  <button class="lang" id="lang">English</button>
+</div></header>
+
+<style>
+.tabbar{position:sticky;top:68px;z-index:4;background:var(--navy);box-shadow:0 6px 16px rgba(46,42,116,.18)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-block:8px}
+.tab{background:transparent;border:0;border-radius:10px;padding:10px 8px;font:500 15px/1.3 "Readex Pro",sans-serif;color:#D9D7F0;cursor:pointer;min-height:48px;transition:background .2s,color .2s}
+.tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab.on{background:var(--yel);color:var(--navy2);font-weight:700}
+.tab:focus-visible,.lang:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.strip{background:var(--soft);border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:12px;font-size:14px;color:var(--mut)}
+.strip b{color:var(--navy)}
+@media(max-width:600px){.tab{font-size:13px;padding:8px 4px}}
+.welcome{display:none;margin-top:20px;background:#FFF6DD;border:1px solid #F5D98A;border-radius:12px;padding:12px 16px}
+</style>
+<nav class="tabbar" aria-label="sections"><div class="wrap tabs" role="tablist">
+  <button class="tab" role="tab" data-go="agency"><span data-ar>عروض الوكالة وشروطها</span><span data-en>Agency offers & terms</span></button>
+  <button class="tab" role="tab" data-go="offers"><span data-ar>عروض المعرض</span><span data-en>Exhibition offers</span></button>
+  <button class="tab" role="tab" data-go="register"><span data-ar>التسجيل والتواصل</span><span data-en>Register & contact</span></button>
+</div></nav>
+<div class="strip"><div class="wrap">
+  <span><b>Food Africa 2026</b> · <span data-ar>مركز مصر للمعارض الدولية</span><span data-en>Egypt International Exhibition Center</span></span>
+  <span><span data-ar>القاعة</span><span data-en>Hall</span> <b>2</b> · <span data-ar>البوث</span><span data-en>Stand</span> <b dir="ltr">E61 · D62</b></span>
+  <span><b dir="ltr">7–10 Dec</b></span>
+</div></div>
+<div class="wrap"><div class="welcome" id="welcome"></div></div>
+
+<style>
+.panel{display:none;padding:clamp(24px,4vw,40px) 0;min-height:60vh}
+.panel.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel h2{font-size:clamp(24px,3.4vw,32px);color:var(--navy)}
+.lead{color:var(--mut);max-width:40em;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--soft);border-radius:14px;padding:18px 20px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:0 100% 0 100%;background:var(--yel);margin-inline-end:8px}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--yel);color:var(--navy2);border:0;border-radius:12px;padding:14px 22px;font:700 16px "Readex Pro";cursor:pointer;text-decoration:none;min-height:48px}
+.terms{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.terms div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+.terms div:first-child{border-top:0}
+.terms dt{font-weight:500;color:var(--navy)}.terms dd{margin:0;color:var(--mut)}
+@media(max-width:600px){.terms div{grid-template-columns:1fr;gap:2px}}
+.tiers{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:4px}
+.tiers>div{background:var(--soft);padding:12px 14px;text-align:center;font-weight:700;font-size:clamp(17px,3.4vw,24px);color:var(--navy)}
+.tiers .th{background:var(--navy);color:#fff;font-size:14px;font-weight:500;display:flex;flex-direction:column;justify-content:center}
+.tiers .th small{font-size:12px;opacity:.75}
+.tiers:first-of-type .th:first-child{border-start-start-radius:12px}.tiers:first-of-type .th:last-child{border-start-end-radius:12px}
+.tiers>div.top{background:var(--yel);color:var(--navy2)}
+.tiers .usd{direction:ltr}
+.mini{display:flex;gap:12px;align-items:center;margin-top:6px}.mini img{height:44px;width:auto}
+.sub{font-size:18px;color:var(--navy);margin-top:28px}
+.notes{margin:0;padding-inline-start:22px;color:var(--mut);display:grid;gap:4px}
+.slogan{margin:28px 0 0;font-size:clamp(19px,3vw,24px);font-weight:700;color:var(--navy);text-wrap:balance}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta.ghost{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+@media(max-width:600px){.tiers .th{font-size:12px;padding:10px 6px}.tiers>div{padding:10px 6px}}
+.bgroup{margin-top:14px}.bgroup>p{margin:0 0 8px;font-weight:500;color:var(--mut);font-size:14px}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.brand{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;height:110px;display:grid;place-items:center;padding:14px}
+.brand.dark{background:var(--navy)}
+.brand img{max-width:100%;max-height:82px;object-fit:contain}
+@media(max-width:600px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{height:88px;padding:8px}.brand img{max-height:64px}}
+.big-offer{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(20px,4vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:16px}
+.big-offer .price{font-size:clamp(48px,9vw,84px);font-weight:700;color:var(--yel);line-height:1}
+.big-offer p{margin:0;color:#D9D7F0}
+@media(max-width:600px){.big-offer{grid-template-columns:1fr}}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cats span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+</style>
+
+<main class="wrap">
+<section class="panel" id="agency">
+  <h2 data-ar>برنامج الوكالة الحصرية لقطاع السناكس</h2><h2 data-en>Exclusive agency program – snacks</h2>
+  <p class="lead" data-ar>كن موزعنا المعتمد في دولتك، وكبّر شغلك معانا من خلال شراكة قوية ومربحة.</p>
+  <p class="lead" data-en>Become our authorised distributor in your country and grow your business through a strong, profitable partnership.</p>
+
+  <div class="tiers">
+    <div class="th"><span data-ar>إجمالي مشترياتك السنوية (دولار)</span><span data-en>Your annual purchases (USD)</span></div>
+    <div class="th"><span data-ar>الخصم الشهري</span><span data-en>Monthly discount</span></div>
+    <div class="th"><span data-ar>الخصم السنوي</span><span data-en>Annual discount</span><small data-ar>على إجمالي مشتريات السنة</small><small data-en>on total yearly purchases</small></div>
+  </div>
+  <div class="tiers" id="tiers"></div>
+
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3><i class="dot"></i><span data-ar>وكالة حصرية في سوقك</span><span data-en>Exclusive agency in your market</span></h3><p data-ar>وكيل واحد بس لكل دولة.</p><p data-en>One partner per country.</p></div>
+    <div class="card"><h3><i class="dot"></i><span data-ar>هوامش ربح تنافسية ومتزايدة</span><span data-en>Competitive, growing margins</span></h3><p data-ar>كل ما مشترياتك تزيد، خصمك يزيد.</p><p data-en>The more you buy, the bigger your discount.</p></div>
+    <div class="card"><h3><i class="dot"></i><span data-ar>دعم تسويقي</span><span data-en>Marketing support</span></h3><p data-ar>مواد دعائية، نقاط بيع، حملات ترويجية.</p><p data-en>Ad materials, point-of-sale, promo campaigns.</p></div>
+    <div class="card"><h3><i class="dot"></i><span data-ar>مجموعة واسعة ومبتكرة من المنتجات</span><span data-en>A wide, innovative range</span></h3><div class="mini"><img src="crazy-crisps.webp" alt="Crazy Crisps"><img src="chill-out.webp" alt="Chill Out"><img src="special.webp" alt="eg Special"></div></div>
+    <div class="card"><h3><i class="dot"></i><span data-ar>جودة ثابتة وإمداد موثوق</span><span data-en>Consistent quality, reliable supply</span></h3><p>Halal · FDA · ISO 22000 · ISO 9001 · ISO 45001 · HACCP</p></div>
+  </div>
+
+  <h3 class="sub" data-ar>ملاحظات وشروط إضافية</h3><h3 class="sub" data-en>Additional notes & terms</h3>
+  <ol class="notes" data-ar>
+    <li>يُشترط الالتزام بحد أدنى من المسحوبات الشهرية.</li>
+    <li>يُصرف الخصم التكميلي لاستكمال إجمالي النسبة المستحقة، وفقًا للمسحوبات الفعلية.</li>
+    <li>تُصرف النسبة المستحقة بشكل مستقل عن الهدف السنوي، وخارج أي خصومات أخرى.</li>
+    <li>يُطبق الخصم على المنتج تام الصنع فقط.</li>
+  </ol>
+  <ol class="notes" data-en>
+    <li>A minimum monthly purchase commitment is required.</li>
+    <li>A top-up discount is paid to complete the total rate earned, based on actual purchases.</li>
+    <li>The earned rate is paid independently of the annual target and on top of any other discounts.</li>
+    <li>Discounts apply to finished products only.</li>
+  </ol>
+
+  <dl class="terms">
+    <div><dt data-ar>الدفع</dt><dt data-en>Payment</dt><dd data-ar>50% مقدم قبل الإنتاج، و50% قبل خروج الشحنة من المصنع. تحويل بنكي أو كاش.</dd><dd data-en>50% before production, 50% before the shipment leaves the factory. Bank transfer or cash.</dd></div>
+    <div><dt data-ar>الشحن</dt><dt data-en>Shipping</dt><dd data-ar>EXW من المصنع في طنطا، أو FOB من أي ميناء مصري.</dd><dd data-en>EXW from our Tanta factory, or FOB from any Egyptian port.</dd></div>
+    <div><dt data-ar>العينات</dt><dt data-en>Samples</dt><dd data-ar>مجانًا من البوث، أو بتتشحن من مصر وتكلفة الشحن بتتخصم من أول طلب.</dd><dd data-en>Free at the booth, or shipped from Egypt with shipping refunded on your first order.</dd></div>
+  </dl>
+
+  <p class="slogan" data-ar>أكتر من مجرد توريد… شراكة طويلة الأمد للنمو</p><p class="slogan" data-en>More than supply… a long-term partnership for growth</p>
+  <div class="btns">
+    <button class="cta" data-go="apply"><span data-ar>قدّم على الوكالة</span><span data-en>Apply for agency</span></button>
+    <a class="cta ghost" href="agency-program.pdf" target="_blank" rel="noopener"><span data-ar>حمّل البرنامج PDF</span><span data-en>Download program (PDF)</span></a>
+  </div>
+</section>
+
+<style>
+.steps{max-width:720px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.step h3{font-size:20px;color:var(--navy);margin-bottom:14px}
+.step{display:grid;gap:16px}
+.q{display:grid;gap:8px}
+.q>.lbl{font-weight:500;font-size:15px}
+.yn{display:flex;gap:8px}
+.yn label,.chk label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:44px;font-weight:400}
+.yn input,.chk input{width:18px;height:18px;min-height:0;accent-color:var(--navy)}
+.yn label:has(input:checked),.chk label:has(input:checked){border-color:var(--navy);background:var(--soft)}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.nav .cta{margin:0}
+.decl{background:var(--soft);border-radius:12px;padding:16px;color:var(--ink);font-size:15px}
+.file{display:grid;gap:6px;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
+.file input{border:0;padding:0;min-height:0}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.bad{border-color:#c0392b!important}
+.sig{width:100%;height:170px;border:1.5px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.clr{justify-self:start;background:none;border:0;color:var(--navy);font:500 14px "Readex Pro";text-decoration:underline;cursor:pointer;min-height:36px}
+</style>
+<section class="panel" id="apply">
+  <h2 data-ar>نموذج طلب وكالة أو توزيع</h2><h2 data-en>Distributor / agent application form</h2>
+  <p class="lead" data-ar>شكرًا لاهتمامك إنك تبقى موزع أو وكيل معتمد لإيجي جالف. البيانات بتتحفظ أول بأول على جهازك، فتقدر تكمّل في أي وقت.</p>
+  <p class="lead" data-en>Thank you for your interest in becoming an authorised EgyGulf distributor or agent. Your answers are saved on this device as you go, so you can finish any time.</p>
+  <form class="steps" id="apForm" novalidate>
+    <div class="prog"><span id="apCount"></span><div class="bar"><i id="apBar"></i></div></div>
+    <div id="apStep"></div>
+    <div class="msg" id="apMsg" role="status"></div>
+    <div class="nav">
+      <button type="button" class="cta ghost" id="apBack"><span data-ar>السابق</span><span data-en>Back</span></button>
+      <button type="button" class="cta" id="apNext"><span data-ar>التالي</span><span data-en>Next</span></button>
+    </div>
+  </form>
+</section>
+
+<section class="panel" id="offers">
+  <h2 data-ar>عروض المعرض</h2><h2 data-en>Exhibition offers</h2>
+  <p class="lead" data-ar>لأول مرة بنقدّم خصومات خاصة في المعرض، وصالحة لأيام Food Africa بس.</p>
+  <p class="lead" data-en>For the first time we're offering show-only discounts, valid during Food Africa only.</p>
+  <div class="big-offer">
+    <div class="price">$1</div>
+    <div><h3 data-ar>عرض الحاوية بدولار</h3><h3 data-en>The $1 container offer</h3>
+    <p data-ar>اسأل فريقنا في البوث عن تفاصيل العرض وشروطه.</p><p data-en>Ask our team at the booth for the full details and conditions.</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3><i class="dot"></i><span data-ar>عينات مجانية</span><span data-en>Free samples</span></h3><p data-ar>خد عيناتك من البوث مباشرة.</p><p data-en>Pick up your samples at the stand.</p></div>
+    <div class="card"><h3><i class="dot"></i><span data-ar>أسعار المعرض</span><span data-en>Show pricing</span></h3><p data-ar>عرض سعر خاص على الطلبات اللي تتأكد في أيام المعرض.</p><p data-en>Special quotes on orders confirmed during the show.</p></div>
+  </div>
+  <h3 class="sub" data-ar>براندات إيجي جالف</h3><h3 class="sub" data-en>EgyGulf brands</h3>
+  <div class="bgroup"><p><span data-ar>السناكس</span><span data-en>Snacks</span></p><div class="brands"><figure class="brand"><img src="crazy-crisps.webp" alt="Crazy Crisps" loading="lazy"></figure><figure class="brand"><img src="chill-out.webp" alt="Chill Out" loading="lazy"></figure><figure class="brand"><img src="special.webp" alt="eg Special" loading="lazy"></figure></div></div>
+  <div class="bgroup"><p><span data-ar>الحلويات والمصاصات واللبان</span><span data-en>Confectionery, lollipops & gum</span></p><div class="brands"><figure class="brand"><img src="light-pop.webp" alt="Light Pop" loading="lazy"></figure><figure class="brand"><img src="tutti-lolly.webp" alt="Tutti Lolly" loading="lazy"></figure><figure class="brand dark"><img src="mojo.webp" alt="Mojo" loading="lazy"></figure><figure class="brand"><img src="honey.webp" alt="Honey" loading="lazy"></figure></div></div>
+  <div class="bgroup"><p><span data-ar>المكرونة والصوصات</span><span data-en>Pasta & sauces</span></p><div class="brands"><figure class="brand"><img src="bronto.webp" alt="Bronto" loading="lazy"></figure><figure class="brand"><img src="hevory.webp" alt="Hevory" loading="lazy"></figure></div></div>
+
+  <button class="cta" data-go="register" data-interest="offers"><span data-ar>احجز العرض</span><span data-en>Claim the offer</span></button>
+</section>
+
+<style>
+form{max-width:480px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px "Readex Pro";padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--navy)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:500;font-size:15px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;font-weight:400;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:44px}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--navy)}
+.chips label:has(input:checked){border-color:var(--navy);background:var(--soft)}
+.req{color:#c0392b}
+.msg{display:none;border-radius:12px;padding:16px}
+.msg.ok{display:block;background:#E8F6EE;color:#14532d}.msg.err{display:block;background:#FDECEC;color:#7f1d1d}
+#submit[disabled]{opacity:.6;cursor:wait}
+</style>
+<section class="panel" id="register">
+  <h2 data-ar>سجّل بياناتك</h2><h2 data-en>Register your details</h2>
+  <p class="lead" data-ar>هيتواصل معاك مسؤول التصدير على واتساب، وهتوصلك عروض المعرض أول بأول.</p>
+  <p class="lead" data-en>Our export manager will reach you on WhatsApp, and you'll get the show offers first.</p>
+  <form id="form" novalidate>
+    <input type="hidden" name="interest" id="interest" value="export_manager">
+    <label><span><span data-ar>الاسم</span><span data-en>Full name</span> <span class="req">*</span></span><input name="name" required autocomplete="name"></label>
+    <label><span><span data-ar>رقم الموبايل / واتساب (بكود الدولة)</span><span data-en>Mobile / WhatsApp (with country code)</span> <span class="req">*</span></span><input name="whatsapp" type="tel" required placeholder="+20 1xx xxx xxxx" dir="ltr" autocomplete="tel"></label>
+    <label><span><span data-ar>الدولة</span><span data-en>Country</span> <span class="req">*</span></span><input name="country" required autocomplete="country-name"></label>
+    <div class="msg" id="msg" role="status"></div>
+    <button class="cta" id="submit" type="submit" style="margin-top:4px"><span data-ar>إرسال</span><span data-en>Send</span></button>
+  </form>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy2);color:#C9C7E6;padding:28px 0;margin-top:20px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<footer><div class="wrap">
+  <span>© EgyGulf Foods · Tanta, Egypt</span>
+  <span>WhatsApp: <a href="https://wa.me/201554050642" dir="ltr">+20 155 405 0642</a> · <a href="mailto:export@egygulf-foods.com">export@egygulf-foods.com</a> · <a href="https://egygulf-foods.com">egygulf-foods.com</a></span>
+</div></footer>
+
+<script>
+{
+/* ====== الإعدادات ====== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0dYs0RLQPUEGjt5minO4SO8scWMHgIWbhkqhKPu8QZ_LvocPU6CfYzoiOQ37a-VZj/exec"; // رابط الـ Web App من Apps Script
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const params = new URLSearchParams(location.search);
+const SRC = params.get("src") || "direct";          // agency | offers | register | booth
+const store = {get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const TIERS=[[100000,3,2],[250000,5,5],[450000,7,7],[600000,10,8],[750000,10,10]];
+$("#tiers").innerHTML=TIERS.map((t,i)=>{const top=i===TIERS.length-1?" top":"";return `<div class="usd${top}">${top?"👑 ":""}${t[0].toLocaleString("en-US")}</div><div class="${top}">${t[1]}%</div><div class="${top}">${t[2]}%</div>`}).join("");
+/* اللغة */
+const setLang = l => {document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";$("#lang").textContent=l==="ar"?"English":"العربية";store.set("eg_lang",l);welcome()};
+$("#lang").addEventListener("click",()=>setLang(document.documentElement.lang==="ar"?"en":"ar"));
+
+/* التابات */
+const show = id => {$$(".panel").forEach(p=>p.classList.toggle("on",p.id===id));const tab=id==="apply"?"agency":id;$$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.go===tab));};
+const TABS=["agency","offers","register","apply"];
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.go);if(b.dataset.interest)$("#interest").value=b.dataset.interest;try{history.replaceState(null,"","#"+b.dataset.go)}catch(e){}window.scrollTo({top:0,behavior:"smooth"});}));
+// كل QR بيفتح التابة بتاعته: ?src=agency | offers | register  (أو #agency ...)
+const h=location.hash.slice(1);
+show(TABS.includes(SRC)?SRC:TABS.includes(h)?h:"offers");
+addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.includes(k))show(k)});
+if(SRC==="register")$("#interest").value="export_manager";
+
+/* إرسال لـ Google Sheet */
+const send = data => fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)});
+
+/* تسجيل الزيارة (بتتسجل في تاب Visits) */
+let vid = store.get("eg_vid"); if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():Date.now()+""+Math.random()).slice(0,13);store.set("eg_vid",vid)}
+const me = store.get("eg_lead");
+if(SCRIPT_URL.startsWith("http")) send({type:"visit",vid,src:SRC,name:me?.name||"",whatsapp:me?.whatsapp||"",lang:document.documentElement.lang,ua:navigator.userAgent.slice(0,120)}).catch(()=>{});
+
+/* رسالة الرجوع */
+function welcome(){const w=$("#welcome");if(!me){w.style.display="none";return}
+  const ar=document.documentElement.lang==="ar";
+  w.textContent = ar?`أهلاً بيك تاني يا ${me.name} 👋 بياناتك وصلتنا، وفريقنا مستنيك في Hall 2 – E61.`:`Welcome back, ${me.name}! We have your details — our team is waiting for you at Hall 2 – E61.`;
+  w.style.display="block";}
+setLang(store.get("eg_lang")||"ar");
+
+
+/* ====== نموذج طلب الوكالة ====== */
+const YN=[["Yes","نعم"],["No","لا"]];
+const AP=[
+ {t:["Company information","بيانات الشركة"],f:[
+  ["legal","1. Company Legal Name","الاسم القانوني للشركة","text",1],["trade","2. Trade Name (if different)","الاسم التجاري (إن وُجد)","text"],
+  ["city","3. Country / City","الدولة / المدينة","text",1],["address","4. Full Company Address","عنوان الشركة بالكامل","area"],
+  ["year","5. Year of Establishment","سنة التأسيس","num"],["cr","6. Commercial Registration No.","رقم السجل التجاري","text"],
+  ["vat","7. Tax / VAT Registration No.","الرقم الضريبي","text"],["importLic","8. Import License No. (if applicable)","رقم رخصة الاستيراد (إن وُجد)","text"],
+  ["web","9. Company Website / Social Media Pages","الموقع الإلكتروني / صفحات التواصل الاجتماعي","text"],["employees","10. Total Number of Employees","إجمالي عدد الموظفين","num"],
+  ["ctype","11. Company Type","نوع الشركة","chk",0,[["Importer","مستورد"],["Distributor","موزع"],["Wholesaler","تاجر جملة"],["Retail Chain","سلسلة تجزئة"],["Trading Company","شركة تجارية"],["Other","أخرى"]]],
+  ["ctypeOther","If other, please specify","لو أخرى، وضّح","text"]]},
+ {t:["Contact person","بيانات الشخص المسؤول"],f:[
+  ["cname","12. Full Name","الاسم بالكامل","text",1],["position","13. Position / Title","الوظيفة / المسمى الوظيفي","text"],
+  ["email","14. Email Address","البريد الإلكتروني","email"],["phone","15. Phone / WhatsApp (with country code)","رقم الهاتف / الواتساب (مع كود الدولة)","tel",1],
+  ["lang","16. Preferred Language of Communication","لغة التواصل المفضلة","chk",0,[["English","الإنجليزية"],["Arabic","العربية"],["French","الفرنسية"],["Other","أخرى"]]]]},
+ {t:["Business experience","الخبرة التجارية"],f:[
+  ["years","17. Years of experience in the food industry","كم عدد سنوات خبرتكم في مجال الصناعات الغذائية؟","num"],
+  ["currentProducts","18. Food products you currently import or distribute","ما المنتجات الغذائية التي تقومون باستيرادها أو توزيعها حاليًا؟","area"],
+  ["brands","19. International brands you currently represent (if any)","هل تمثلون حاليًا علامات تجارية عالمية؟ إذا كانت الإجابة نعم، يرجى التوضيح.","area"],
+  ["confExp","20. Previous experience distributing confectionery or snacks?","هل لديكم خبرة سابقة في توزيع الحلويات أو السناكس؟","yn"],
+  ["turnover","21. Approximate annual turnover (USD) — optional","حجم المبيعات السنوي التقريبي (بالدولار) — اختياري","text"]]},
+ {t:["Distribution network","شبكة التوزيع"],f:[
+  ["regions","22. Cities or regions you cover","ما المدن أو المناطق التي تغطونها؟","area"],
+  ["nationwide","23. Nationwide distribution coverage?","هل لديكم شبكة توزيع تغطي الدولة بالكامل؟","yn"],
+  ["pos","24. Active customers / points of sale served","كم عدد العملاء / نقاط البيع النشطة التي تتعاملون معها حاليًا؟","num"],
+  ["reps","25. Number of sales representatives","كم عدد مندوبي المبيعات لديكم؟","num"],
+  ["ownWh","26. Own warehouses and distribution vehicles?","هل تمتلكون مخازن وسيارات توزيع خاصة بكم؟","yn"],
+  ["whArea","27. Total warehouse area (m²) and number of vehicles","إجمالي مساحة المخازن (م²) وعدد سيارات التوزيع","text"],
+  ["temp","28. Temperature-controlled storage (recommended for confectionery)?","هل لديكم مخازن مكيفة / متحكم في حرارتها (مطلوبة للحلويات)؟","yn"],
+  ["channels","29. Main sales channels","ما قنوات البيع الرئيسية لديكم؟","chk",0,[["Supermarkets","سوبر ماركت"],["Hypermarkets","هايبر ماركت"],["Wholesale","جملة"],["Groceries & Kiosks","بقالات وأكشاك"],["Sub-distributors","موزعون فرعيون"],["E-commerce","تجارة إلكترونية"],["HoReCa","فنادق ومطاعم"],["Other","أخرى"]]]]},
+ {t:["Product interest","المنتجات المطلوبة"],f:[
+  ["cats","30. Product categories you want to distribute","ما فئات المنتجات التي ترغبون في توزيعها؟","chk",0,[["Lollipops","مصاصات"],["Bonbons & Mints","بونبوني ونعناع"],["Chewing Gum","لبان"],["Toffee","توفي"],["Chips & Puffs","شيبسي وسناكس"],["Popcorn","فشار"],["Coated Peanuts","سوداني مغلف"],["Pasta","مكرونة"],["Sauces","صوصات"],["Other","أخرى"]]],
+  ["demand","31. Categories in highest demand in your market","ما فئات المنتجات الأكثر طلبًا في سوقكم؟","area"],
+  ["competing","32. Competing brands you currently distribute (if any)","هل تقومون حاليًا بتوزيع منتجات منافسة؟ إذا كانت الإجابة نعم، يرجى ذكر العلامات التجارية.","area"],
+  ["labeling","33. Labeling language / packaging requirements in your market","متطلبات لغة البطاقة الغذائية / التعبئة في سوقكم","area"]]},
+ {t:["Import & financial capacity","القدرة الاستيرادية والمالية"],f:[
+  ["contMonth","34. Containers imported per month (all suppliers)","كم عدد الحاويات التي تستوردونها شهريًا (من جميع الموردين)؟","text"],
+  ["annualVol","35. Average annual import volume","ما متوسط حجم الاستيراد السنوي لديكم؟","text"],
+  ["contEgy","36. Containers you can realistically buy yearly from EgyGulf","كم عدد الحاويات التي يمكنكم الالتزام بشرائها سنويًا من شركة إيجي جولف؟","text"],
+  ["budget","37. Estimated annual purchasing budget (USD)","ما الميزانية السنوية المتوقعة للمشتريات (بالدولار)؟","text"],
+  ["regular","38. Can you commit to regular orders throughout the year?","هل يمكنكم الالتزام بطلبات شراء منتظمة على مدار العام؟","yn"]]},
+ {t:["Marketing & brand development","التسويق وتطوير العلامة التجارية"],f:[
+  ["mktTeam","39. Dedicated marketing team?","هل لديكم فريق تسويق متخصص؟","yn"],
+  ["invest","40. Willing to invest in marketing and promotions?","هل لديكم استعداد للاستثمار في الأنشطة والحملات التسويقية؟","yn"],
+  ["mktCh","41. Marketing channels you use","ما قنوات التسويق التي تستخدمونها؟","chk",0,[["In-store Promotions","عروض داخل المتاجر"],["Social Media","وسائل التواصل"],["TV / Radio","تلفزيون / راديو"],["Outdoor","إعلانات خارجية"],["Trade Shows","معارض"],["Other","أخرى"]]]]},
+ {t:["Regulatory & import requirements","التراخيص ومتطلبات الاستيراد"],f:[
+  ["regExp","42. Experience in food product registration?","هل لديكم خبرة في تسجيل المنتجات الغذائية؟","yn"],
+  ["customs","43. Do you handle customs clearance and import procedures?","هل تتولون إجراءات التخليص الجمركي والاستيراد؟","yn"],
+  ["halal","44. Is a Halal certificate required in your market?","هل شهادة الحلال مطلوبة في سوقكم؟","yn"],
+  ["certs","45. Certificates and documents required to import confectionery and snacks","ما الشهادات والمستندات المطلوبة لاستيراد الحلويات والسناكس إلى دولتكم؟","area"]]},
+ {t:["Distributorship interest & commitment","الرغبة في الوكالة والالتزام"],f:[
+  ["coop","46. Type of cooperation","ما نوع التعاون الذي ترغبون فيه؟","radio",1,[["Exclusive Distributor","موزع حصري"],["Non-Exclusive Distributor","موزع غير حصري"],["Commercial Agent","وكيل تجاري"]]],
+  ["territory","47. Territory / geographical area you want to represent","ما النطاق الجغرافي الذي ترغبون في تمثيله؟","area",1],
+  ["target","48. Annual purchase target you can commit to (containers / USD)","ما مستهدف المشتريات السنوي الذي يمكنكم الالتزام به (حاويات / دولار)؟","text"],
+  ["agreement","49. Willing to sign an annual distribution agreement?","هل لديكم استعداد لتوقيع اتفاقية توزيع سنوية؟","yn"],
+  ["reports","50. Willing to submit periodic sales and market reports?","هل لديكم استعداد لتقديم تقارير دورية عن المبيعات وأداء السوق؟","yn"]]},
+ {t:["Additional information","بيانات إضافية"],f:[
+  ["plan","51. Proposed business development plan for our products","ما خطة تطوير أعمالكم المقترحة لمنتجاتنا؟","area"],
+  ["refs","52. Trade references (suppliers or banks) — optional","مراجع تجارية (موردون أو بنوك تتعاملون معها) — اختياري","area"],
+  ["more","53. Anything else you would like to share?","هل توجد أي معلومات إضافية ترغبون في مشاركتها؟","area"]]},
+ {t:["Supporting documents","المستندات المطلوب إرفاقها"],docs:1,f:[
+  ["doc_cr","Commercial Registration Certificate","صورة السجل التجاري","file"],["doc_vat","Tax / VAT Registration Certificate","صورة البطاقة / الشهادة الضريبية","file"],
+  ["doc_lic","Import License (if applicable)","رخصة الاستيراد (إن وُجدت)","file"],["doc_profile","Company Profile","ملف تعريفي بالشركة","file"],
+  ["doc_photos","Photos of warehouses and distribution fleet","صور المخازن وأسطول التوزيع","file"],["doc_bank","Bank reference letter (optional)","خطاب مرجعي من البنك (اختياري)","file"]]},
+ {t:["Declaration","إقرار"],decl:1,f:[
+  ["decCompany","Company Name","اسم الشركة","text",1],["decPerson","Authorized Person","الشخص المفوض","text",1],
+  ["decPosition","Position","الوظيفة","text",1],["decDate","Date","التاريخ","date",1],
+  ["sig","Signature","التوقيع","sig",1],["doc_stamp","Company Stamp (photo)","ختم الشركة (صورة)","file"],
+  ["agree","I agree to the declaration above","أوافق على الإقرار","agree",1]]}
+];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let apI=0, apData=store.get("eg_apply")||{}; delete apData.sig; const apFiles={};
+const L=(en,ar)=>`<span data-ar>${ar}</span><span data-en>${en}</span>`;
+function fieldHTML([k,en,ar,type,req,opts]){
+  const v=apData[k]??"", star=req?' <span class="req">*</span>':"", num=(en.match(/^\d+\.\s*/)||[""])[0], lab=`<span class="lbl">${L(en,num+ar)}${star}</span>`;
+  if(type==="area")return `<label class="q">${lab}<textarea name="${k}" rows="3">${esc(v)}</textarea></label>`;
+  if(type==="yn"||type==="radio"){const o=type==="yn"?YN:opts;return `<div class="q">${lab}<div class="${type==="yn"?"yn":"chk"}">${o.map(([e,a])=>`<label><input type="radio" name="${k}" value="${e}"${v===e?" checked":""}>${L(e,a)}</label>`).join("")}</div></div>`}
+  if(type==="chk"){const vs=(v||"").split(", ");return `<div class="q">${lab}<div class="chk">${opts.map(([e,a])=>`<label><input type="checkbox" name="${k}" value="${e}"${vs.includes(e)?" checked":""}>${L(e,a)}</label>`).join("")}</div></div>`}
+  if(type==="file")return `<label class="file">${lab}<input type="file" name="${k}" accept=".pdf,image/*" ${k==="doc_photos"?"multiple":""}><span class="hint" data-f="${k}">${apFiles[k]?esc(apFiles[k].map(f=>f.name).join(", ")):""}</span></label>`;
+  if(type==="date")return `<label class="q">${lab}<input type="date" name="${k}" value="${esc(v)}" dir="ltr"></label>`;
+  if(type==="sig")return `<div class="q">${lab}<canvas id="sigPad" class="sig"></canvas><button type="button" class="clr" id="sigClr">${L("Clear","مسح")}</button></div>`;
+  if(type==="agree")return `<div class="yn"><label><input type="checkbox" name="${k}" value="Yes"${v==="Yes"?" checked":""}>${L(en,ar)}${star}</label></div>`;
+  const t={num:"number",email:"email",tel:"tel"}[type]||"text", dir=(type==="email"||type==="tel")?' dir="ltr"':"";
+  return `<label class="q">${lab}<input type="${t}" name="${k}" value="${esc(v)}"${dir}${type==="num"?' min="0" inputmode="numeric"':""}></label>`;
+}
+function renderAp(){
+  const s=AP[apI];
+  if(s.decl){const d=new Date();apData.decCompany||=apData.legal||"";apData.decPerson||=apData.cname||"";apData.decPosition||=apData.position||"";
+    apData.decDate||=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+  let h=`<div class="step"><h3>${String(apI+1).padStart(2,"0")} · ${L(s.t[0],s.t[1])}</h3>`;
+  if(s.docs)h+=`<p class="hint">${L("PDF or images, up to 8 MB each. You can also send them later on WhatsApp +20 155 405 0642.","PDF أو صور، بحد أقصى 8 ميجا للملف. وتقدر تبعتها بعدين على واتساب ‎+20 155 405 0642.")}</p>`;
+  if(s.decl)h+=`<div class="decl">${L("I confirm that the information provided in this form is accurate and complete to the best of my knowledge, and I authorize EgyGulf Foods to verify it. I understand that submitting this form does not create any agreement or grant any distribution or agency rights; any appointment is subject to a separate written agreement signed by both parties. EgyGulf Foods will treat all information provided as confidential.","أقر بأن جميع البيانات الواردة في هذا النموذج صحيحة وكاملة على حد علمي، وأفوض شركة إيجي جولف بالتحقق منها. وأعلم أن تقديم هذا النموذج لا يُنشئ أي اتفاق ولا يمنح أي حقوق توزيع أو وكالة، وأن أي تعيين يخضع لاتفاقية مكتوبة مستقلة يوقعها الطرفان. وتلتزم شركة إيجي جولف بالحفاظ على سرية جميع البيانات المقدمة.")}</div>`;
+  h+=s.f.map(fieldHTML).join("")+"</div>";
+  $("#apStep").innerHTML=h;
+  $("#apCount").innerHTML=L(`Step ${apI+1} of ${AP.length}`,`الخطوة ${apI+1} من ${AP.length}`);
+  $("#apBar").style.width=((apI+1)/AP.length*100)+"%";
+  $("#apBack").style.visibility=apI?"visible":"hidden";
+  $("#apNext").innerHTML=apI===AP.length-1?L("Submit application","إرسال الطلب"):L("Next","التالي");
+  $("#apMsg").className="msg";
+  if(s.decl)initSig();
+}
+let sigData="";
+function initSig(){
+  const c=$("#sigPad");if(!c)return;const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;
+  c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);x.lineWidth=2.4;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#1d1b3a";
+  if(sigData){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src="data:image/png;base64,"+sigData}
+  let on=false;const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.addEventListener("pointerdown",e=>{on=true;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)});
+  c.addEventListener("pointermove",e=>{if(!on)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()});
+  const end=()=>{if(!on)return;on=false;sigData=c.toDataURL("image/png").split(",")[1];apData.sig="signed";c.classList.remove("bad")};
+  c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+  $("#sigClr").addEventListener("click",()=>{x.clearRect(0,0,c.width,c.height);sigData="";apData.sig=""});
+}
+function collect(){
+  const f=$("#apForm");
+  for(const [k,,,type] of AP[apI].f){
+    if(type==="file"||type==="sig")continue;
+    if(type==="chk")apData[k]=[...f.querySelectorAll(`[name="${k}"]:checked`)].map(i=>i.value).join(", ");
+    else if(type==="yn"||type==="radio")apData[k]=f.querySelector(`[name="${k}"]:checked`)?.value||"";
+    else if(type==="agree")apData[k]=f.querySelector(`[name="${k}"]`).checked?"Yes":"";
+    else apData[k]=f.querySelector(`[name="${k}"]`).value.trim();
+  }
+  store.set("eg_apply",apData);
+}
+function valid(){
+  const ar=document.documentElement.lang==="ar", miss=AP[apI].f.filter(([k,,,,req])=>req&&!apData[k]);
+  if(apData.phone!==undefined&&AP[apI].f.some(x=>x[0]==="phone")&&apData.phone.replace(/\D/g,"").length<8)miss.push(["phone"]);
+  $$("#apStep .bad").forEach(e=>e.classList.remove("bad"));
+  if(miss.some(m=>m[0]==="sig"))$("#sigPad")?.classList.add("bad");
+  miss.forEach(([k])=>$$(`#apStep [name="${k}"]`).forEach(e=>(e.type==="radio"||e.type==="checkbox"?e.closest("label"):e).classList.add("bad")));
+  if(miss.length){$("#apMsg").className="msg err";$("#apMsg").textContent=ar?"من فضلك كمّل الخانات المطلوبة (*).":"Please complete the required fields (*).";return false}
+  return true;
+}
+$("#apStep").addEventListener("change",async e=>{
+  if(e.target.type==="file"){const k=e.target.name,out=[];
+    for(const file of e.target.files){if(file.size>8e6){$("#apMsg").className="msg err";$("#apMsg").textContent=(document.documentElement.lang==="ar"?"الملف أكبر من 8 ميجا: ":"File over 8 MB: ")+file.name;continue}
+      out.push({name:file.name,type:file.type,data:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(file)})})}
+    apFiles[k]=out;$(`[data-f="${k}"]`).textContent=out.map(f=>f.name).join(", ");return}
+  collect();e.target.closest("label")?.classList.remove("bad");$$(`#apStep [name="${e.target.name}"]`).forEach(x=>x.closest("label")?.classList.remove("bad"));
+});
+$("#apStep").addEventListener("input",e=>{collect();(e.target.closest(".bad")||e.target).classList.remove("bad");});
+$("#apBack").addEventListener("click",()=>{collect();if(apI>0){apI--;renderAp();$("#apply").scrollIntoView({behavior:"smooth"})}});
+$("#apNext").addEventListener("click",async()=>{
+  collect();if(!valid())return;
+  if(apI<AP.length-1){apI++;renderAp();$("#apply").scrollIntoView({behavior:"smooth"});return}
+  const ar=document.documentElement.lang==="ar",btn=$("#apNext");
+  if(!SCRIPT_URL.startsWith("http")){$("#apMsg").className="msg err";$("#apMsg").textContent="SCRIPT_URL not set yet.";return}
+  btn.disabled=true;$("#apMsg").className="msg ok";$("#apMsg").textContent=ar?"جاري الإرسال…":"Sending…";
+  const payload={type:"agency",vid,src:SRC,lang:document.documentElement.lang,...apData};
+  let n=0;for(const [k,list] of Object.entries(apFiles))list.forEach(f=>{payload["file_"+n]=f.data;payload["fname_"+n]=k+"__"+f.name;payload["ftype_"+n]=f.type;n++});
+  if(sigData){payload["file_"+n]=sigData;payload["fname_"+n]="signature.png";payload["ftype_"+n]="image/png";n++}
+  payload.files=n;
+  try{await send(payload);
+    store.set("eg_lead",{name:(apData.cname||"").split(" ")[0],whatsapp:apData.phone});
+    try{localStorage.removeItem("eg_apply")}catch(e){}
+    $("#apStep").innerHTML="";$(".prog").style.display="none";$(".nav").style.display="none";
+    $("#apMsg").className="msg ok";$("#apMsg").textContent=ar?"تم استلام طلب الوكالة ✅ فريق التصدير هيراجعه ويتواصل معاك على واتساب.":"Application received ✅ Our export team will review it and contact you on WhatsApp.";
+  }catch(err){$("#apMsg").className="msg err";$("#apMsg").textContent=ar?"حصلت مشكلة في الاتصال، جرّب تاني.":"Connection problem, please try again.";btn.disabled=false}
+});
+renderAp();
+
+/* الفورم */
+$("#form").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,msg=$("#msg"),ar=document.documentElement.lang==="ar";
+  const fd=new FormData(f);const d=Object.fromEntries(fd);
+  d.whatsapp=(d.whatsapp||"").replace(/[^\d+]/g,"");
+  if(!d.name?.trim()||!d.country?.trim()||d.whatsapp.replace(/\D/g,"").length<8){msg.className="msg err";msg.textContent=ar?"من فضلك اكتب الاسم والدولة ورقم واتساب صحيح.":"Please enter your name, country and a valid WhatsApp number.";return}
+  if(!SCRIPT_URL.startsWith("http")){msg.className="msg err";msg.textContent="SCRIPT_URL not set yet.";return}
+  const btn=$("#submit");btn.disabled=true;
+  try{await send({type:"lead",vid,src:SRC,lang:document.documentElement.lang,...d});
+    store.set("eg_lead",{name:d.name.trim().split(" ")[0],whatsapp:d.whatsapp});
+    msg.className="msg ok";msg.textContent=ar?"تم التسجيل ✅ مسؤول التصدير هيكلمك على واتساب قريب.":"Registered ✅ Our export manager will contact you on WhatsApp soon.";f.reset();
+  }catch(err){msg.className="msg err";msg.textContent=ar?"حصلت مشكلة في الاتصال، جرّب تاني.":"Connection problem, please try again."}
+  btn.disabled=false;
+});
+}
+</script>
+</body>
+</html>
